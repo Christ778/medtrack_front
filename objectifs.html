@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedTrack PRO - Objectifs</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  :root {
+    --blue-dark: #1a3a6b;
+    --blue-main: #1e6dc5;
+    --blue-light: #3a8fe8;
+    --blue-pale: #e8f3fd;
+    --green: #27ae60;
+    --green-light: #e9f7ef;
+    --red: #e74c3c;
+    --red-light: #fdecea;
+    --orange: #e67e22;
+    --orange-light: #fef3e6;
+    --teal: #16a085;
+    --teal-light: #e8f6f3;
+    --yellow: #f39c12;
+    --purple: #8e44ad;
+    --purple-light: #f5eef8;
+    --sidebar-width: 200px;
+    --header-height: 56px;
+    --card-radius: 10px;
+    --shadow: 0 2px 10px rgba(0,0,0,0.08);
+    --bg: #f0f4f9;
+    --white: #ffffff;
+    --text: #2c3e50;
+    --text-light: #7f8c9a;
+    --border: #dde5ef;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--text); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+
+  /* HEADER */
+  .header { background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-main) 100%); height: var(--header-height); display: flex; align-items: center; justify-content: space-between; padding: 0 20px; color: white; position: fixed; top: 0; left: 0; right: 0; z-index: 100; box-shadow: 0 2px 12px rgba(0,0,0,0.2); }
+  .header-logo { display: flex; align-items: center; gap: 10px; }
+  .logo-icon { width: 36px; height: 36px; background: white; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+  .logo-icon i { color: var(--blue-main); font-size: 18px; }
+  .logo-text { font-family: 'Poppins', sans-serif; font-size: 18px; font-weight: 700; }
+  .logo-text span { color: #7ecbff; }
+  .logo-subtitle { font-size: 12px; opacity: 0.75; margin-left: 4px; }
+  .header-actions { display: flex; align-items: center; gap: 20px; }
+  .header-btn { display: flex; align-items: center; gap: 6px; color: white; cursor: pointer; font-size: 13px; opacity: 0.9; transition: opacity 0.2s; position: relative; }
+  .header-btn:hover { opacity: 1; }
+  .badge { position: absolute; top: -6px; right: -8px; background: var(--red); color: white; font-size: 10px; font-weight: 700; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+  .header-btn i { font-size: 18px; }
+
+  /* LAYOUT */
+  .layout { display: flex; margin-top: var(--header-height); height: calc(100vh - var(--header-height)); }
+
+  /* SIDEBAR */
+  .sidebar { width: var(--sidebar-width); background: linear-gradient(180deg, var(--blue-dark) 0%, #0f2a55 100%); display: flex; flex-direction: column; padding: 16px 0; flex-shrink: 0; overflow-y: auto; }
+  .nav-item { display: flex; align-items: center; gap: 10px; padding: 10px 18px; color: rgba(255,255,255,0.7); font-size: 13px; cursor: pointer; transition: all 0.2s; border-left: 3px solid transparent; text-decoration: none; }
+  .nav-item:hover { color: white; background: rgba(255,255,255,0.08); }
+  .nav-item.active { color: white; background: rgba(255,255,255,0.12); border-left-color: #7ecbff; }
+  .nav-item i { width: 18px; font-size: 14px; }
+  .sidebar-profile { margin-top: auto; padding: 16px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .profile-avatar { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, #3a8fe8, #1a3a6b); display: flex; align-items: center; justify-content: center; font-size: 28px; color: white; border: 3px solid rgba(255,255,255,0.3); }
+  .profile-name { color: white; font-weight: 700; font-size: 13px; text-align: center; }
+  .profile-role { color: rgba(255,255,255,0.6); font-size: 11px; text-align: center; }
+
+  /* MAIN */
+  .main { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+
+  /* PAGE TITLE */
+  .page-title { display: flex; align-items: center; justify-content: space-between; }
+  .page-title-left { display: flex; align-items: center; gap: 10px; }
+  .page-title-left i { font-size: 20px; color: var(--green); }
+  .page-title-left h1 { font-size: 18px; font-weight: 800; font-family: 'Poppins', sans-serif; }
+  .page-title-left span { font-size: 13px; color: var(--text-light); }
+  .btn-add { display: flex; align-items: center; gap: 8px; background: var(--green); color: white; border: none; border-radius: 8px; padding: 9px 18px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Nunito', sans-serif; transition: all 0.2s; box-shadow: 0 2px 8px rgba(39,174,96,0.3); }
+  .btn-add:hover { background: #1e8449; transform: translateY(-1px); }
+
+  /* KPI */
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .kpi-card { background: var(--white); border-radius: var(--card-radius); padding: 14px 16px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow); border: 1px solid var(--border); }
+  .kpi-icon { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+  .kpi-info label { font-size: 11px; color: var(--text-light); font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; display: block; }
+  .kpi-value { font-size: 22px; font-weight: 800; line-height: 1.1; font-family: 'Poppins', sans-serif; }
+  .kpi-blue .kpi-icon { background: #dbeafe; color: var(--blue-main); } .kpi-blue .kpi-value { color: var(--blue-main); }
+  .kpi-green .kpi-icon { background: var(--green-light); color: var(--green); } .kpi-green .kpi-value { color: var(--green); }
+  .kpi-orange .kpi-icon { background: var(--orange-light); color: var(--orange); } .kpi-orange .kpi-value { color: var(--orange); }
+  .kpi-purple .kpi-icon { background: var(--purple-light); color: var(--purple); } .kpi-purple .kpi-value { color: var(--purple); }
+
+  /* CARD */
+  .card { background: var(--white); border-radius: var(--card-radius); box-shadow: var(--shadow); border: 1px solid var(--border); overflow: hidden; }
+  .card-header { padding: 12px 16px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); background: #fafcff; }
+  .card-header h3 { font-size: 13px; font-weight: 700; }
+  .card-header-right { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+
+  /* FILTERS */
+  .filters-bar { background: var(--white); border-radius: var(--card-radius); padding: 12px 16px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow); border: 1px solid var(--border); flex-wrap: wrap; }
+  .search-box { display: flex; align-items: center; gap: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px; flex: 1; min-width: 180px; }
+  .search-box i { color: var(--text-light); font-size: 13px; }
+  .search-box input { border: none; background: transparent; font-family: 'Nunito', sans-serif; font-size: 13px; outline: none; width: 100%; color: var(--text); }
+  .filter-select { border: 1px solid var(--border); border-radius: 8px; padding: 7px 12px; font-family: 'Nunito', sans-serif; font-size: 13px; background: var(--bg); color: var(--text); outline: none; cursor: pointer; }
+  .filter-tabs { display: flex; gap: 6px; }
+  .filter-tab { padding: 6px 14px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; border: 1px solid var(--border); background: var(--bg); color: var(--text-light); transition: all 0.2s; }
+  .filter-tab.active { background: var(--green); color: white; border-color: var(--green); }
+  .filter-tab:hover:not(.active) { background: var(--green-light); color: var(--green); }
+
+  /* CONTENT GRID */
+  .content-grid { display: grid; grid-template-columns: 1fr 340px; gap: 14px; }
+
+  /* OBJECTIFS LIST */
+  .obj-list { display: flex; flex-direction: column; gap: 10px; padding: 14px; }
+
+  .obj-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    background: var(--white);
+    transition: box-shadow 0.2s, transform 0.2s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .obj-card:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
+  .obj-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; border-radius: 4px 0 0 4px; }
+  .obj-card.green::before { background: var(--green); }
+  .obj-card.orange::before { background: var(--orange); }
+  .obj-card.red::before { background: var(--red); }
+  .obj-card.blue::before { background: var(--blue-main); }
+  .obj-card.purple::before { background: var(--purple); }
+  .obj-card.teal::before { background: var(--teal); }
+
+  .obj-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px; }
+  .obj-title-row { display: flex; align-items: center; gap: 10px; }
+  .obj-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; color: white; flex-shrink: 0; }
+  .obj-icon.green { background: var(--green); }
+  .obj-icon.orange { background: var(--orange); }
+  .obj-icon.red { background: var(--red); }
+  .obj-icon.blue { background: var(--blue-main); }
+  .obj-icon.purple { background: var(--purple); }
+  .obj-icon.teal { background: var(--teal); }
+
+  .obj-name { font-weight: 800; font-size: 14px; }
+  .obj-patient { font-size: 11px; color: var(--text-light); }
+
+  .status-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+  .status-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; }
+  .badge-encours { background: var(--blue-pale); color: var(--blue-main); } .badge-encours::before { background: var(--blue-main); }
+  .badge-atteint { background: var(--green-light); color: var(--green); } .badge-atteint::before { background: var(--green); }
+  .badge-retard { background: var(--red-light); color: var(--red); } .badge-retard::before { background: var(--red); }
+  .badge-projet { background: var(--orange-light); color: var(--orange); } .badge-projet::before { background: var(--orange); }
+
+  .obj-meta { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  .obj-meta-item label { font-size: 10px; color: var(--text-light); font-weight: 600; text-transform: uppercase; display: block; }
+  .obj-meta-item span { font-size: 13px; font-weight: 700; }
+
+  .progress-bar-wrap { margin-bottom: 6px; }
+  .progress-label { display: flex; justify-content: space-between; margin-bottom: 4px; font-size: 12px; font-weight: 600; }
+  .progress-track { height: 8px; background: var(--bg); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+  .progress-fill { height: 100%; border-radius: 10px; transition: width 0.8s ease; }
+  .fill-green { background: linear-gradient(90deg, #27ae60, #2ecc71); }
+  .fill-orange { background: linear-gradient(90deg, #e67e22, #f39c12); }
+  .fill-red { background: linear-gradient(90deg, #e74c3c, #c0392b); }
+  .fill-blue { background: linear-gradient(90deg, #1e6dc5, #3a8fe8); }
+  .fill-purple { background: linear-gradient(90deg, #8e44ad, #9b59b6); }
+  .fill-teal { background: linear-gradient(90deg, #16a085, #1abc9c); }
+
+  .obj-actions { display: flex; gap: 6px; margin-top: 8px; }
+  .obj-btn { padding: 5px 12px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; border: 1px solid var(--border); background: var(--bg); color: var(--text-light); transition: all 0.15s; display: flex; align-items: center; gap: 4px; font-family: 'Nunito', sans-serif; }
+  .obj-btn:hover { background: var(--blue-main); color: white; border-color: var(--blue-main); }
+  .obj-btn.danger:hover { background: var(--red); border-color: var(--red); }
+
+  /* SIDEBAR DROITE */
+  .right-col { display: flex; flex-direction: column; gap: 14px; }
+
+  /* STATS PANEL */
+  .stat-donut { padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .donut-wrap { position: relative; width: 130px; height: 130px; }
+  .donut-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .donut-pct { font-size: 26px; font-weight: 800; font-family: 'Poppins', sans-serif; color: var(--green); }
+  .donut-label { font-size: 10px; color: var(--text-light); font-weight: 600; }
+
+  .legend-list { width: 100%; display: flex; flex-direction: column; gap: 6px; }
+  .legend-item { display: flex; align-items: center; justify-content: space-between; font-size: 12px; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .legend-left { display: flex; align-items: center; gap: 6px; }
+  .legend-count { font-weight: 700; }
+
+  /* ACTIVITÉ RÉCENTE */
+  .activity-list { padding: 0; }
+  .activity-item { display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  .activity-item:last-child { border-bottom: none; }
+  .activity-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+  .activity-content { flex: 1; }
+  .activity-text { font-size: 12px; font-weight: 600; }
+  .activity-time { font-size: 11px; color: var(--text-light); }
+
+  /* TOP PATIENTS */
+  .top-patient-item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  .top-patient-item:last-child { border-bottom: none; }
+  .tp-avatar { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: white; flex-shrink: 0; }
+  .tp-name { font-size: 13px; font-weight: 700; flex: 1; }
+  .tp-count { font-size: 11px; color: var(--text-light); }
+  .tp-pct { font-size: 12px; font-weight: 700; color: var(--green); }
+
+  /* ACTION BTN */
+  .action-btn { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 12px; transition: all 0.15s; color: var(--text-light); }
+  .action-btn:hover { background: var(--blue-main); color: white; border-color: var(--blue-main); }
+
+  /* MODAL */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 200; display: none; align-items: center; justify-content: center; backdrop-filter: blur(2px); }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--white); border-radius: 14px; width: 540px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.2); animation: slideUp 0.25s ease; }
+  @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .modal-header { padding: 18px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, #1e8449, var(--green)); border-radius: 14px 14px 0 0; color: white; }
+  .modal-header h2 { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .modal-close { cursor: pointer; font-size: 18px; opacity: 0.8; }
+  .modal-close:hover { opacity: 1; }
+  .modal-body { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-group { display: flex; flex-direction: column; gap: 5px; }
+  .form-group label { font-size: 12px; font-weight: 700; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.3px; }
+  .form-group input, .form-group select, .form-group textarea { border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; font-family: 'Nunito', sans-serif; font-size: 13px; color: var(--text); outline: none; transition: border-color 0.2s; background: var(--bg); }
+  .form-group input:focus, .form-group select:focus { border-color: var(--green); background: white; }
+  .form-section-title { font-size: 13px; font-weight: 800; color: var(--green); padding-bottom: 6px; border-bottom: 2px solid var(--green-light); }
+  .modal-footer { padding: 14px 20px; border-top: 1px solid var(--border); display: flex; gap: 10px; justify-content: flex-end; background: #fafcff; border-radius: 0 0 14px 14px; }
+  .btn-cancel { padding: 9px 20px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--text); transition: all 0.2s; }
+  .btn-cancel:hover { background: var(--red-light); color: var(--red); border-color: var(--red); }
+  .btn-save { padding: 9px 20px; border-radius: 8px; border: none; background: var(--green); color: white; font-family: 'Nunito', sans-serif; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 8px rgba(39,174,96,0.3); }
+  .btn-save:hover { background: #1e8449; }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-logo">
+    <div class="logo-icon"><i class="fa-solid fa-plus"></i></div>
+    <div><div class="logo-text">MedTrack <span>PRO</span></div></div>
+    <div class="logo-subtitle">- Suivi des Patients en Entreprise</div>
+  </div>
+  <div class="header-actions">
+    <div class="header-btn"><i class="fa-solid fa-bell"></i><span>Alertes (3)</span><div class="badge">3</div></div>
+    <div class="header-btn"><i class="fa-solid fa-envelope"></i><span>Messages</span></div>
+    <div class="header-btn"><i class="fa-solid fa-gear"></i></div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <nav>
+      <a class="nav-item" href="index.html"><i class="fa-solid fa-table-cells-large"></i> Tableau de Bord</a>
+      <a class="nav-item" href="patients.html"><i class="fa-solid fa-user-injured"></i> Patients</a>
+      <a class="nav-item active" href="objectifs.html"><i class="fa-solid fa-heart-pulse"></i> Objectifs</a>
+      <a class="nav-item" href="itineraire.html"><i class="fa-solid fa-route"></i> Itinéraire</a>
+      <a class="nav-item" href="traitements.html"><i class="fa-solid fa-pills"></i> Traitements</a>
+      <a class="nav-item" href="rendezvous.html"><i class="fa-solid fa-calendar-check"></i> Rendez-Vous</a>
+      <a class="nav-item" href="rapports.html"><i class="fa-solid fa-chart-bar"></i> Rapports</a>
+      <a class="nav-item" href="sante-travail.html"><i class="fa-solid fa-briefcase-medical"></i> Santé au Travail</a>
+      <a class="nav-item" href="admin.html"><i class="fa-solid fa-sliders"></i> Admin</a>
+    </nav>
+    <div class="sidebar-profile">
+      <div class="profile-avatar"><i class="fa-solid fa-user-doctor"></i></div>
+      <div class="profile-name">Dr. Martin Dupont</div>
+      <div class="profile-role">Médecin du Travail</div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- PAGE TITLE -->
+    <div class="page-title">
+      <div class="page-title-left">
+        <i class="fa-solid fa-heart-pulse"></i>
+        <div>
+          <h1>Objectifs de Santé</h1>
+          <span>Suivi personnalisé des objectifs thérapeutiques</span>
+        </div>
+      </div>
+      <button class="btn-add" onclick="openModal()">
+        <i class="fa-solid fa-plus"></i> Nouvel Objectif
+      </button>
+    </div>
+
+    <!-- KPI -->
+    <div class="kpi-row">
+      <div class="kpi-card kpi-blue">
+        <div class="kpi-icon"><i class="fa-solid fa-bullseye"></i></div>
+        <div class="kpi-info"><label>Total Objectifs</label><div class="kpi-value">47</div></div>
+      </div>
+      <div class="kpi-card kpi-green">
+        <div class="kpi-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <div class="kpi-info"><label>Atteints</label><div class="kpi-value">18</div></div>
+      </div>
+      <div class="kpi-card kpi-orange">
+        <div class="kpi-icon"><i class="fa-solid fa-spinner"></i></div>
+        <div class="kpi-info"><label>En cours</label><div class="kpi-value">23</div></div>
+      </div>
+      <div class="kpi-card kpi-purple">
+        <div class="kpi-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <div class="kpi-info"><label>En retard</label><div class="kpi-value">6</div></div>
+      </div>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filters-bar">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Rechercher un objectif ou patient..." oninput="filterObjectifs()">
+      </div>
+      <select class="filter-select" id="statusFilter" onchange="filterObjectifs()">
+        <option value="">Tous les statuts</option>
+        <option value="En cours">En cours</option>
+        <option value="Atteint">Atteint</option>
+        <option value="En retard">En retard</option>
+        <option value="En projet">En projet</option>
+      </select>
+      <select class="filter-select" id="catFilter" onchange="filterObjectifs()">
+        <option value="">Toutes les catégories</option>
+        <option value="Poids">Poids</option>
+        <option value="Tension">Tension</option>
+        <option value="Glycémie">Glycémie</option>
+        <option value="Activité">Activité physique</option>
+        <option value="Tabac">Tabac</option>
+      </select>
+      <div class="filter-tabs">
+        <div class="filter-tab active" onclick="setTab(this)">Tous</div>
+        <div class="filter-tab" onclick="setTab(this)">Cette semaine</div>
+        <div class="filter-tab" onclick="setTab(this)">Ce mois</div>
+      </div>
+    </div>
+
+    <!-- CONTENT GRID -->
+    <div class="content-grid">
+
+      <!-- LISTE OBJECTIFS -->
+      <div class="card">
+        <div class="card-header">
+          <i class="fa-solid fa-list-check" style="color:var(--green)"></i>
+          <h3>Liste des Objectifs</h3>
+          <div class="card-header-right">
+            <span style="font-size:12px;color:var(--text-light)" id="objCount">47 objectifs</span>
+            <div class="action-btn" title="Exporter"><i class="fa-solid fa-download"></i></div>
+          </div>
+        </div>
+        <div class="obj-list" id="objList"></div>
+      </div>
+
+      <!-- COLONNE DROITE -->
+      <div class="right-col">
+
+        <!-- DONUT STATS -->
+        <div class="card">
+          <div class="card-header">
+            <i class="fa-solid fa-chart-pie" style="color:var(--green)"></i>
+            <h3>Répartition</h3>
+          </div>
+          <div class="stat-donut">
+            <div class="donut-wrap">
+              <canvas id="donutChart" width="130" height="130"></canvas>
+              <div class="donut-center">
+                <div class="donut-pct">38%</div>
+                <div class="donut-label">Atteints</div>
+              </div>
+            </div>
+            <div class="legend-list">
+              <div class="legend-item"><div class="legend-left"><div class="legend-dot" style="background:var(--green)"></div><span>Atteints</span></div><span class="legend-count">18</span></div>
+              <div class="legend-item"><div class="legend-left"><div class="legend-dot" style="background:var(--blue-main)"></div><span>En cours</span></div><span class="legend-count">23</span></div>
+              <div class="legend-item"><div class="legend-left"><div class="legend-dot" style="background:var(--red)"></div><span>En retard</span></div><span class="legend-count">6</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACTIVITÉ RÉCENTE -->
+        <div class="card">
+          <div class="card-header">
+            <i class="fa-solid fa-clock-rotate-left" style="color:var(--blue-main)"></i>
+            <h3>Activité Récente</h3>
+          </div>
+          <div class="activity-list">
+            <div class="activity-item">
+              <div class="activity-dot" style="background:var(--green)"></div>
+              <div class="activity-content">
+                <div class="activity-text">Julie Moreau a atteint son objectif de poids</div>
+                <div class="activity-time">Il y a 2 heures</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot" style="background:var(--orange)"></div>
+              <div class="activity-content">
+                <div class="activity-text">Paul Lefevre — glycémie mise à jour : 1.80 g/L</div>
+                <div class="activity-time">Il y a 4 heures</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot" style="background:var(--red)"></div>
+              <div class="activity-content">
+                <div class="activity-text">M. Durand — objectif tension en retard</div>
+                <div class="activity-time">Hier, 14:30</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot" style="background:var(--blue-main)"></div>
+              <div class="activity-content">
+                <div class="activity-text">Nouvel objectif créé pour Emma Dubois</div>
+                <div class="activity-time">Hier, 10:00</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot" style="background:var(--teal)"></div>
+              <div class="activity-content">
+                <div class="activity-text">Koffi Mensah — objectif activité physique mis à jour</div>
+                <div class="activity-time">Il y a 2 jours</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOP PATIENTS -->
+        <div class="card">
+          <div class="card-header">
+            <i class="fa-solid fa-trophy" style="color:var(--yellow)"></i>
+            <h3>Meilleure Progression</h3>
+          </div>
+          <div>
+            <div class="top-patient-item">
+              <div class="tp-avatar" style="background:#1e6dc5">JM</div>
+              <div class="tp-name">Julie Moreau</div>
+              <div class="tp-count">3 objectifs</div>
+              <div class="tp-pct">92%</div>
+            </div>
+            <div class="top-patient-item">
+              <div class="tp-avatar" style="background:#27ae60">ED</div>
+              <div class="tp-name">Emma Dubois</div>
+              <div class="tp-count">2 objectifs</div>
+              <div class="tp-pct">80%</div>
+            </div>
+            <div class="top-patient-item">
+              <div class="tp-avatar" style="background:#16a085">TM</div>
+              <div class="tp-name">Thomas Martin</div>
+              <div class="tp-count">2 objectifs</div>
+              <div class="tp-pct">75%</div>
+            </div>
+            <div class="top-patient-item">
+              <div class="tp-avatar" style="background:#8e44ad">KM</div>
+              <div class="tp-name">Koffi Mensah</div>
+              <div class="tp-count">1 objectif</div>
+              <div class="tp-pct">60%</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <h2><i class="fa-solid fa-bullseye"></i> Nouvel Objectif de Santé</h2>
+      <span class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></span>
+    </div>
+    <div class="modal-body">
+      <div class="form-section-title">Patient & Catégorie</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Patient</label>
+          <select>
+            <option>Julie Moreau (P-001)</option>
+            <option>Paul Lefevre (P-002)</option>
+            <option>Emma Dubois (P-003)</option>
+            <option>Marc Durand (P-004)</option>
+            <option>Sophie Bernard (P-005)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Catégorie</label>
+          <select>
+            <option>Perte de Poids</option>
+            <option>Contrôle de la Tension</option>
+            <option>Contrôle de la Glycémie</option>
+            <option>Activité Physique</option>
+            <option>Arrêt du Tabac</option>
+            <option>Gestion du Stress</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-section-title">Objectif & Cible</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Valeur Cible</label>
+          <input type="text" placeholder="ex: Perdre 5 kg">
+        </div>
+        <div class="form-group">
+          <label>Valeur Actuelle</label>
+          <input type="text" placeholder="ex: -2.5 kg">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date de début</label>
+          <input type="date">
+        </div>
+        <div class="form-group">
+          <label>Date limite</label>
+          <input type="date">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Priorité</label>
+          <select>
+            <option>Haute</option>
+            <option>Moyenne</option>
+            <option>Basse</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Statut</label>
+          <select>
+            <option>En cours</option>
+            <option>En projet</option>
+            <option>Atteint</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Notes / Plan d'action</label>
+        <textarea rows="3" placeholder="Décrivez le plan d'action pour atteindre cet objectif..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">Annuler</button>
+      <button class="btn-save"><i class="fa-solid fa-floppy-disk"></i> &nbsp;Enregistrer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const objectifs = [
+  { id:1, nom:'Perte de Poids', patient:'Julie Moreau', icon:'fa-weight-scale', color:'green', cible:'Perdre 5 kg', actuel:'-2.5 kg', debut:'01/01/2026', fin:'30/06/2026', progression:50, statut:'En cours', categorie:'Poids' },
+  { id:2, nom:'Contrôle Tension Artérielle', patient:'Marc Durand', icon:'fa-heart-pulse', color:'red', cible:'< 130/85 mmHg', actuel:'155/95', debut:'15/01/2026', fin:'15/04/2026', progression:20, statut:'En retard', categorie:'Tension' },
+  { id:3, nom:'Contrôle Glycémie', patient:'Paul Lefevre', icon:'fa-droplet', color:'orange', cible:'< 1.20 g/L', actuel:'1.80 g/L', debut:'10/02/2026', fin:'10/05/2026', progression:35, statut:'En cours', categorie:'Glycémie' },
+  { id:4, nom:'Activité Physique', patient:'Thomas Martin', icon:'fa-person-running', color:'teal', cible:'30 min / jour', actuel:'20 min / jour', debut:'01/02/2026', fin:'01/08/2026', progression:75, statut:'En cours', categorie:'Activité' },
+  { id:5, nom:'Arrêt du Tabac', patient:'Sophie Bernard', icon:'fa-ban-smoking', color:'purple', cible:'0 cigarette / jour', actuel:'5 cig. / jour', debut:'01/03/2026', fin:'01/06/2026', progression:60, statut:'En cours', categorie:'Tabac' },
+  { id:6, nom:'Perte de Poids', patient:'Koffi Mensah', icon:'fa-weight-scale', color:'blue', cible:'Perdre 8 kg', actuel:'-4.8 kg', debut:'01/12/2025', fin:'01/06/2026', progression:60, statut:'En cours', categorie:'Poids' },
+  { id:7, nom:'Contrôle Glycémie', patient:'Emma Dubois', icon:'fa-droplet', color:'green', cible:'< 1.10 g/L', actuel:'0.95 g/L', debut:'15/11/2025', fin:'15/03/2026', progression:100, statut:'Atteint', categorie:'Glycémie' },
+  { id:8, nom:'Tension Artérielle', patient:'Claire Petit', icon:'fa-heart-pulse', color:'blue', cible:'< 125/80 mmHg', actuel:'138/88', debut:'01/02/2026', fin:'01/07/2026', progression:45, statut:'En projet', categorie:'Tension' },
+];
+
+const fillClass = { green:'fill-green', orange:'fill-orange', red:'fill-red', blue:'fill-blue', purple:'fill-purple', teal:'fill-teal' };
+const badgeClass = { 'En cours':'badge-encours', 'Atteint':'badge-atteint', 'En retard':'badge-retard', 'En projet':'badge-projet' };
+
+function renderObjectifs(data) {
+  const list = document.getElementById('objList');
+  list.innerHTML = '';
+  if (!data.length) { list.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text-light)"><i class="fa-solid fa-inbox fa-2x"></i><p style="margin-top:8px">Aucun objectif trouvé</p></div>'; return; }
+  data.forEach(o => {
+    list.innerHTML += `
+    <div class="obj-card ${o.color}">
+      <div class="obj-top">
+        <div class="obj-title-row">
+          <div class="obj-icon ${o.color}"><i class="fa-solid ${o.icon}"></i></div>
+          <div>
+            <div class="obj-name">${o.nom}</div>
+            <div class="obj-patient"><i class="fa-solid fa-user" style="font-size:10px"></i> ${o.patient}</div>
+          </div>
+        </div>
+        <span class="status-badge ${badgeClass[o.statut]}">${o.statut}</span>
+      </div>
+      <div class="obj-meta">
+        <div class="obj-meta-item"><label>Cible</label><span>${o.cible}</span></div>
+        <div class="obj-meta-item"><label>Actuel</label><span>${o.actuel}</span></div>
+        <div class="obj-meta-item"><label>Échéance</label><span>${o.fin}</span></div>
+      </div>
+      <div class="progress-bar-wrap">
+        <div class="progress-label">
+          <span>Progression</span>
+          <span style="font-weight:800">${o.progression}%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill ${fillClass[o.color]}" style="width:${o.progression}%"></div>
+        </div>
+      </div>
+      <div class="obj-actions">
+        <div class="obj-btn"><i class="fa-solid fa-eye"></i> Détails</div>
+        <div class="obj-btn"><i class="fa-solid fa-pen"></i> Modifier</div>
+        <div class="obj-btn"><i class="fa-solid fa-chart-line"></i> Évolution</div>
+        <div class="obj-btn danger" style="margin-left:auto"><i class="fa-solid fa-trash"></i></div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('objCount').textContent = data.length + ' objectifs';
+}
+
+function filterObjectifs() {
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const status = document.getElementById('statusFilter').value;
+  const cat = document.getElementById('catFilter').value;
+  const filtered = objectifs.filter(o => {
+    const matchSearch = (o.nom + ' ' + o.patient).toLowerCase().includes(search);
+    const matchStatus = !status || o.statut === status;
+    const matchCat = !cat || o.categorie === cat;
+    return matchSearch && matchStatus && matchCat;
+  });
+  renderObjectifs(filtered);
+}
+
+function setTab(el) {
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function openModal() { document.getElementById('modalOverlay').classList.add('open'); }
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+function closeModalOutside(e) { if (e.target === document.getElementById('modalOverlay')) closeModal(); }
+
+// Donut chart
+const ctx = document.getElementById('donutChart').getContext('2d');
+new Chart(ctx, {
+  type: 'doughnut',
+  data: {
+    labels: ['Atteints', 'En cours', 'En retard'],
+    datasets: [{
+      data: [18, 23, 6],
+      backgroundColor: ['#27ae60', '#1e6dc5', '#e74c3c'],
+      borderWidth: 0,
+      hoverOffset: 4
+    }]
+  },
+  options: {
+    cutout: '72%',
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.raw}` } } },
+    animation: { duration: 900 }
+  }
+});
+
+renderObjectifs(objectifs);
+</script>
+</body>
+</html>
