@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedTrack PRO - Rendez-Vous</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root{--blue-dark:#1a3a6b;--blue-main:#1e6dc5;--blue-light:#3a8fe8;--blue-pale:#e8f3fd;--green:#27ae60;--green-light:#e9f7ef;--red:#e74c3c;--red-light:#fdecea;--orange:#e67e22;--orange-light:#fef3e6;--teal:#16a085;--teal-light:#e8f6f3;--yellow:#f39c12;--purple:#8e44ad;--sidebar-width:200px;--header-height:56px;--card-radius:10px;--shadow:0 2px 10px rgba(0,0,0,0.08);--bg:#f0f4f9;--white:#ffffff;--text:#2c3e50;--text-light:#7f8c9a;--border:#dde5ef;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column;height:100vh;overflow:hidden;}
+  .header{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue-main) 100%);height:var(--header-height);display:flex;align-items:center;justify-content:space-between;padding:0 20px;color:white;position:fixed;top:0;left:0;right:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,0.2);}
+  .header-logo{display:flex;align-items:center;gap:10px;}
+  .logo-icon{width:36px;height:36px;background:white;border-radius:8px;display:flex;align-items:center;justify-content:center;}
+  .logo-icon i{color:var(--blue-main);font-size:18px;}
+  .logo-text{font-family:'Poppins',sans-serif;font-size:18px;font-weight:700;}
+  .logo-text span{color:#7ecbff;}
+  .logo-subtitle{font-size:12px;opacity:0.75;margin-left:4px;}
+  .header-actions{display:flex;align-items:center;gap:20px;}
+  .header-btn{display:flex;align-items:center;gap:6px;color:white;cursor:pointer;font-size:13px;opacity:0.9;transition:opacity 0.2s;position:relative;}
+  .header-btn:hover{opacity:1;}
+  .badge{position:absolute;top:-6px;right:-8px;background:var(--red);color:white;font-size:10px;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+  .header-btn i{font-size:18px;}
+  .layout{display:flex;margin-top:var(--header-height);height:calc(100vh - var(--header-height));}
+  .sidebar{width:var(--sidebar-width);background:linear-gradient(180deg,var(--blue-dark) 0%,#0f2a55 100%);display:flex;flex-direction:column;padding:16px 0;flex-shrink:0;overflow-y:auto;}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:10px 18px;color:rgba(255,255,255,0.7);font-size:13px;cursor:pointer;transition:all 0.2s;border-left:3px solid transparent;text-decoration:none;}
+  .nav-item:hover{color:white;background:rgba(255,255,255,0.08);}
+  .nav-item.active{color:white;background:rgba(255,255,255,0.12);border-left-color:#7ecbff;}
+  .nav-item i{width:18px;font-size:14px;}
+  .sidebar-profile{margin-top:auto;padding:16px;border-top:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;align-items:center;gap:8px;}
+  .profile-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#3a8fe8,#1a3a6b);display:flex;align-items:center;justify-content:center;font-size:28px;color:white;border:3px solid rgba(255,255,255,0.3);}
+  .profile-name{color:white;font-weight:700;font-size:13px;text-align:center;}
+  .profile-role{color:rgba(255,255,255,0.6);font-size:11px;text-align:center;}
+  .main{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px;}
+  .page-title{display:flex;align-items:center;justify-content:space-between;}
+  .page-title-left{display:flex;align-items:center;gap:10px;}
+  .page-title-left i{font-size:20px;color:var(--teal);}
+  .page-title-left h1{font-size:18px;font-weight:800;font-family:'Poppins',sans-serif;}
+  .page-title-left span{font-size:13px;color:var(--text-light);}
+  .btn-add{display:flex;align-items:center;gap:8px;background:var(--teal);color:white;border:none;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;transition:all 0.2s;box-shadow:0 2px 8px rgba(22,160,133,0.3);}
+  .btn-add:hover{background:#117a65;transform:translateY(-1px);}
+  .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .kpi-card{background:var(--white);border-radius:var(--card-radius);padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);border:1px solid var(--border);}
+  .kpi-icon{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+  .kpi-info label{font-size:11px;color:var(--text-light);font-weight:600;text-transform:uppercase;letter-spacing:0.3px;display:block;}
+  .kpi-value{font-size:22px;font-weight:800;line-height:1.1;font-family:'Poppins',sans-serif;}
+  .kpi-blue .kpi-icon{background:#dbeafe;color:var(--blue-main);}.kpi-blue .kpi-value{color:var(--blue-main);}
+  .kpi-green .kpi-icon{background:var(--green-light);color:var(--green);}.kpi-green .kpi-value{color:var(--green);}
+  .kpi-orange .kpi-icon{background:var(--orange-light);color:var(--orange);}.kpi-orange .kpi-value{color:var(--orange);}
+  .kpi-teal .kpi-icon{background:var(--teal-light);color:var(--teal);}.kpi-teal .kpi-value{color:var(--teal);}
+  .card{background:var(--white);border-radius:var(--card-radius);box-shadow:var(--shadow);border:1px solid var(--border);overflow:hidden;}
+  .card-header{padding:12px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);background:#fafcff;}
+  .card-header h3{font-size:13px;font-weight:700;}
+  .card-header-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+  .action-btn{width:28px;height:28px;border-radius:6px;border:1px solid var(--border);background:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;transition:all 0.15s;color:var(--text-light);}
+  .action-btn:hover{background:var(--blue-main);color:white;border-color:var(--blue-main);}
+  .content-grid{display:grid;grid-template-columns:1fr 310px;gap:14px;}
+
+  /* CALENDAR */
+  .calendar-wrap{padding:16px;}
+  .cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+  .cal-title{font-size:15px;font-weight:800;font-family:'Poppins',sans-serif;}
+  .cal-btn{width:30px;height:30px;border-radius:6px;border:1px solid var(--border);background:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;color:var(--text-light);transition:all 0.15s;}
+  .cal-btn:hover{background:var(--blue-main);color:white;border-color:var(--blue-main);}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
+  .cal-day-label{text-align:center;font-size:11px;font-weight:700;color:var(--text-light);padding:4px 0;text-transform:uppercase;}
+  .cal-day{min-height:72px;border-radius:8px;border:1px solid var(--border);padding:4px 6px;background:var(--white);transition:all 0.15s;cursor:pointer;position:relative;}
+  .cal-day:hover{border-color:var(--blue-main);background:var(--blue-pale);}
+  .cal-day.today{border-color:var(--blue-main);background:var(--blue-pale);}
+  .cal-day.today .day-num{background:var(--blue-main);color:white;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;}
+  .cal-day.other-month{background:#f8f9fb;opacity:0.5;}
+  .day-num{font-size:12px;font-weight:700;margin-bottom:3px;width:22px;height:22px;display:flex;align-items:center;justify-content:center;}
+  .cal-event{font-size:9px;font-weight:700;padding:2px 5px;border-radius:3px;margin-bottom:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .ev-blue{background:var(--blue-pale);color:var(--blue-main);}
+  .ev-green{background:var(--green-light);color:var(--green);}
+  .ev-orange{background:var(--orange-light);color:var(--orange);}
+  .ev-red{background:var(--red-light);color:var(--red);}
+  .ev-teal{background:var(--teal-light);color:var(--teal);}
+
+  /* RDV LIST */
+  .rdv-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-bottom:1px solid var(--border);transition:background 0.15s;cursor:pointer;}
+  .rdv-item:hover{background:var(--blue-pale);}
+  .rdv-item:last-child{border-bottom:none;}
+  .rdv-time-box{background:var(--blue-pale);border-radius:8px;padding:6px 10px;text-align:center;flex-shrink:0;min-width:52px;}
+  .rdv-hour{font-size:14px;font-weight:800;color:var(--blue-main);line-height:1;font-family:'Poppins',sans-serif;}
+  .rdv-min{font-size:10px;color:var(--blue-light);font-weight:600;}
+  .rdv-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:white;flex-shrink:0;}
+  .rdv-info{flex:1;}
+  .rdv-name{font-size:13px;font-weight:700;}
+  .rdv-type{font-size:11px;color:var(--text-light);}
+  .status-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+  .status-badge::before{content:'';width:6px;height:6px;border-radius:50%;}
+  .badge-confirme{background:var(--green-light);color:var(--green);}.badge-confirme::before{background:var(--green);}
+  .badge-attente{background:var(--orange-light);color:var(--orange);}.badge-attente::before{background:var(--orange);}
+  .badge-annule{background:var(--red-light);color:var(--red);}.badge-annule::before{background:var(--red);}
+  .badge-encours{background:var(--blue-pale);color:var(--blue-main);}.badge-encours::before{background:var(--blue-main);}
+
+  /* MODAL */
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:200;display:none;align-items:center;justify-content:center;backdrop-filter:blur(2px);}
+  .modal-overlay.open{display:flex;}
+  .modal{background:var(--white);border-radius:14px;width:540px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.2);animation:slideUp 0.25s ease;}
+  @keyframes slideUp{from{transform:translateY(30px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+  .modal-header{padding:18px 20px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#117a65,var(--teal));border-radius:14px 14px 0 0;color:white;}
+  .modal-header h2{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;}
+  .modal-close{cursor:pointer;font-size:18px;opacity:0.8;}.modal-close:hover{opacity:1;}
+  .modal-body{padding:20px;display:flex;flex-direction:column;gap:14px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .form-group{display:flex;flex-direction:column;gap:5px;}
+  .form-group label{font-size:12px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.3px;}
+  .form-group input,.form-group select,.form-group textarea{border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-family:'Nunito',sans-serif;font-size:13px;color:var(--text);outline:none;background:var(--bg);transition:border-color 0.2s;}
+  .form-group input:focus,.form-group select:focus{border-color:var(--teal);background:white;}
+  .form-section-title{font-size:13px;font-weight:800;color:var(--teal);padding-bottom:6px;border-bottom:2px solid var(--teal-light);}
+  .modal-footer{padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end;background:#fafcff;border-radius:0 0 14px 14px;}
+  .btn-cancel{padding:9px 20px;border-radius:8px;border:1px solid var(--border);background:var(--bg);font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;color:var(--text);transition:all 0.2s;}
+  .btn-cancel:hover{background:var(--red-light);color:var(--red);border-color:var(--red);}
+  .btn-save{padding:9px 20px;border-radius:8px;border:none;background:var(--teal);color:white;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;}
+  .btn-save:hover{background:#117a65;}
+  ::-webkit-scrollbar{width:5px;height:5px;}
+  ::-webkit-scrollbar-track{background:transparent;}
+  ::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px;}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-logo"><div class="logo-icon"><i class="fa-solid fa-plus"></i></div><div><div class="logo-text">MedTrack <span>PRO</span></div></div><div class="logo-subtitle">- Suivi des Patients en Entreprise</div></div>
+  <div class="header-actions">
+    <div class="header-btn"><i class="fa-solid fa-bell"></i><span>Alertes (3)</span><div class="badge">3</div></div>
+    <div class="header-btn"><i class="fa-solid fa-envelope"></i><span>Messages</span></div>
+    <div class="header-btn"><i class="fa-solid fa-gear"></i></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <nav>
+      <a class="nav-item" href="medtrack-dashboard.html"><i class="fa-solid fa-table-cells-large"></i> Tableau de Bord</a>
+      <a class="nav-item" href="medtrack-patients.html"><i class="fa-solid fa-user-injured"></i> Patients</a>
+      <a class="nav-item" href="medtrack-objectifs.html"><i class="fa-solid fa-heart-pulse"></i> Objectifs</a>
+      <a class="nav-item" href="medtrack-itineraire.html"><i class="fa-solid fa-route"></i> Itinéraire</a>
+      <a class="nav-item" href="medtrack-traitements.html"><i class="fa-solid fa-pills"></i> Traitements</a>
+      <a class="nav-item active" href="medtrack-rendezvous.html"><i class="fa-solid fa-calendar-check"></i> Rendez-Vous</a>
+      <a class="nav-item" href="medtrack-rapports.html"><i class="fa-solid fa-chart-bar"></i> Rapports</a>
+      <a class="nav-item" href="medtrack-sante-travail.html"><i class="fa-solid fa-briefcase-medical"></i> Santé au Travail</a>
+      <a class="nav-item" href="medtrack-admin.html"><i class="fa-solid fa-sliders"></i> Admin</a>
+    </nav>
+    <div class="sidebar-profile"><div class="profile-avatar"><i class="fa-solid fa-user-doctor"></i></div><div class="profile-name">Dr. Martin Dupont</div><div class="profile-role">Médecin du Travail</div></div>
+  </aside>
+  <main class="main">
+    <div class="page-title">
+      <div class="page-title-left"><i class="fa-solid fa-calendar-check"></i><div><h1>Rendez-Vous</h1><span>Agenda et gestion des consultations</span></div></div>
+      <button class="btn-add" onclick="openModal()"><i class="fa-solid fa-plus"></i> Nouveau RDV</button>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-card kpi-blue"><div class="kpi-icon"><i class="fa-solid fa-calendar-day"></i></div><div class="kpi-info"><label>RDV Aujourd'hui</label><div class="kpi-value">8</div></div></div>
+      <div class="kpi-card kpi-green"><div class="kpi-icon"><i class="fa-solid fa-circle-check"></i></div><div class="kpi-info"><label>Confirmés</label><div class="kpi-value">6</div></div></div>
+      <div class="kpi-card kpi-orange"><div class="kpi-icon"><i class="fa-solid fa-hourglass-half"></i></div><div class="kpi-info"><label>En Attente</label><div class="kpi-value">2</div></div></div>
+      <div class="kpi-card kpi-teal"><div class="kpi-icon"><i class="fa-solid fa-calendar-week"></i></div><div class="kpi-info"><label>RDV Cette Semaine</label><div class="kpi-value">34</div></div></div>
+    </div>
+    <div class="content-grid">
+      <!-- CALENDAR -->
+      <div class="card">
+        <div class="card-header">
+          <i class="fa-solid fa-calendar" style="color:var(--teal)"></i>
+          <h3>Calendrier — Mars 2026</h3>
+          <div class="card-header-right">
+            <div class="cal-btn"><i class="fa-solid fa-chevron-left"></i></div>
+            <div class="cal-btn"><i class="fa-solid fa-chevron-right"></i></div>
+            <div class="action-btn"><i class="fa-solid fa-download"></i></div>
+          </div>
+        </div>
+        <div class="calendar-wrap">
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+        <!-- TODAY RDV -->
+        <div class="card-header" style="border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+          <i class="fa-solid fa-clock" style="color:var(--teal)"></i>
+          <h3>RDV du Jour — 30 Mars 2026</h3>
+        </div>
+        <div id="rdvList"></div>
+      </div>
+      <!-- RIGHT COL -->
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card">
+          <div class="card-header"><i class="fa-solid fa-calendar-plus" style="color:var(--teal)"></i><h3>Prochains RDV</h3></div>
+          <div id="upcomingList"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><i class="fa-solid fa-chart-pie" style="color:var(--blue-main)"></i><h3>Types de Consultations</h3></div>
+          <div style="padding:14px;">
+            <div style="display:flex;flex-direction:column;gap:8px;" id="typeStats"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header"><h2><i class="fa-solid fa-calendar-plus"></i> Nouveau Rendez-Vous</h2><span class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></span></div>
+    <div class="modal-body">
+      <div class="form-section-title">Patient & Type</div>
+      <div class="form-row">
+        <div class="form-group"><label>Patient</label><select><option>Julie Moreau</option><option>Paul Lefevre</option><option>Emma Dubois</option><option>Marc Durand</option></select></div>
+        <div class="form-group"><label>Type de consultation</label><select><option>Bilan de Santé</option><option>Suivi Diabète</option><option>Consultation Post-Op.</option><option>Suivi HTA</option><option>Consultation Initiale</option></select></div>
+      </div>
+      <div class="form-section-title">Date & Heure</div>
+      <div class="form-row">
+        <div class="form-group"><label>Date</label><input type="date"></div>
+        <div class="form-group"><label>Heure</label><input type="time"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Durée (min)</label><select><option>15</option><option>30</option><option>45</option><option>60</option></select></div>
+        <div class="form-group"><label>Statut</label><select><option>Confirmé</option><option>En attente</option></select></div>
+      </div>
+      <div class="form-group"><label>Notes</label><textarea rows="2" placeholder="Notes pour ce RDV..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">Annuler</button>
+      <button class="btn-save"><i class="fa-solid fa-floppy-disk"></i> &nbsp;Enregistrer</button>
+    </div>
+  </div>
+</div>
+<script>
+const colors=['#1e6dc5','#e74c3c','#27ae60','#e67e22','#16a085','#8e44ad','#2980b9','#d35400'];
+const rdvToday=[
+  {h:'08',m:'30',patient:'Marc Durand',type:'Suivi HTA',color:'#e74c3c',statut:'Confirmé'},
+  {h:'09',m:'00',patient:'Fatou Diallo',type:'Bilan de Santé',color:'#16a085',statut:'Confirmé'},
+  {h:'10',m:'00',patient:'Julie Moreau',type:'Bilan de Santé',color:'#1e6dc5',statut:'Confirmé'},
+  {h:'11',m:'30',patient:'Paul Lefevre',type:'Suivi Diabète',color:'#e74c3c',statut:'En attente'},
+  {h:'14',m:'00',patient:'Emma Dubois',type:'Consultation Post-Op.',color:'#27ae60',statut:'Confirmé'},
+  {h:'15',m:'00',patient:'Thomas Martin',type:'Suivi Asthme',color:'#16a085',statut:'Confirmé'},
+  {h:'16',m:'30',patient:'Sophie Bernard',type:'Suivi Poids',color:'#e67e22',statut:'En attente'},
+  {h:'17',m:'00',patient:'Koffi Mensah',type:'Contrôle Tension',color:'#8e44ad',statut:'Confirmé'},
+];
+const upcoming=[
+  {date:'02',month:'Avr',patient:'Paul Lefevre',type:'Suivi Diabète',statut:'Confirmé'},
+  {date:'05',month:'Avr',patient:'Julie Moreau',type:'Bilan de Santé',statut:'Confirmé'},
+  {date:'06',month:'Avr',patient:'Alain Roux',type:'Consultation Post-Op.',statut:'En attente'},
+  {date:'09',month:'Avr',patient:'Claire Petit',type:'Suivi HTA',statut:'Confirmé'},
+  {date:'11',month:'Avr',patient:'Koffi Mensah',type:'Réévaluation',statut:'En attente'},
+];
+const badgeMap={'Confirmé':'badge-confirme','En attente':'badge-attente','Annulé':'badge-annule','En cours':'badge-encours'};
+
+// Calendar
+function buildCalendar(){
+  const days=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+  const grid=document.getElementById('calGrid');
+  grid.innerHTML=days.map(d=>`<div class="cal-day-label">${d}</div>`).join('');
+  const events={30:[{t:'10:00 Julie',c:'ev-blue'},{t:'11:30 Paul',c:'ev-orange'},{t:'14:00 Emma',c:'ev-green'}],2:[{t:'09:00 Marc',c:'ev-red'}],5:[{t:'11:00 Sophie',c:'ev-orange'}],12:[{t:'10:30 Claire',c:'ev-blue'}],18:[{t:'14:00 Thomas',c:'ev-teal'}],22:[{t:'09:00 Fatou',c:'ev-green'}],25:[{t:'15:00 Koffi',c:'ev-blue'}]};
+  // March 2026 starts on Sunday=0 → Mon offset=6
+  const offset=6; const totalDays=31;
+  for(let i=0;i<offset;i++) grid.innerHTML+=`<div class="cal-day other-month"><div class="day-num">${25+i}</div></div>`;
+  for(let d=1;d<=totalDays;d++){
+    const isToday=d===30;
+    const evs=events[d]||[];
+    grid.innerHTML+=`<div class="cal-day${isToday?' today':''}"><div class="day-num">${d}</div>${evs.map(e=>`<div class="cal-event ${e.c}">${e.t}</div>`).join('')}</div>`;
+  }
+  const rem=7-((offset+totalDays)%7); if(rem<7) for(let i=1;i<=rem;i++) grid.innerHTML+=`<div class="cal-day other-month"><div class="day-num">${i}</div></div>`;
+}
+
+function buildRdvList(){
+  document.getElementById('rdvList').innerHTML=rdvToday.map(r=>`
+    <div class="rdv-item">
+      <div class="rdv-time-box"><div class="rdv-hour">${r.h}</div><div class="rdv-min">${r.m}</div></div>
+      <div class="rdv-avatar" style="background:${r.color}">${r.patient.split(' ').map(x=>x[0]).join('')}</div>
+      <div class="rdv-info"><div class="rdv-name">${r.patient}</div><div class="rdv-type">${r.type}</div></div>
+      <span class="status-badge ${badgeMap[r.statut]}">${r.statut}</span>
+      <div style="display:flex;gap:4px;margin-left:6px">
+        <div class="action-btn"><i class="fa-solid fa-eye"></i></div>
+        <div class="action-btn"><i class="fa-solid fa-pen"></i></div>
+      </div>
+    </div>`).join('');
+}
+
+function buildUpcoming(){
+  document.getElementById('upcomingList').innerHTML=upcoming.map(u=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--border);">
+      <div style="background:var(--teal-light);border-radius:8px;padding:5px 9px;text-align:center;min-width:44px;">
+        <div style="font-size:16px;font-weight:800;color:var(--teal);line-height:1;font-family:'Poppins',sans-serif">${u.date}</div>
+        <div style="font-size:9px;font-weight:700;color:var(--teal);text-transform:uppercase">${u.month}</div>
+      </div>
+      <div style="flex:1"><div style="font-size:13px;font-weight:700">${u.patient}</div><div style="font-size:11px;color:var(--text-light)">${u.type}</div></div>
+      <span class="status-badge ${badgeMap[u.statut]}">${u.statut}</span>
+    </div>`).join('');
+}
+
+function buildTypeStats(){
+  const types=[{name:'Bilan de Santé',n:32,pct:38,color:var_='var(--blue-main)'},{name:'Suivi Diabète',n:24,pct:28,color:'var(--orange)'},{name:'Suivi HTA',n:18,pct:21,color:'var(--red)'},{name:'Post-Opératoire',n:8,pct:9,color:'var(--green)'},{name:'Autre',n:3,pct:4,color:'var(--teal)'}];
+  document.getElementById('typeStats').innerHTML=types.map(t=>`
+    <div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:3px;font-size:12px;"><span style="font-weight:600">${t.name}</span><span style="font-weight:700">${t.n} <span style="color:var(--text-light);font-weight:400">(${t.pct}%)</span></span></div>
+      <div style="height:6px;background:var(--bg);border-radius:10px;overflow:hidden;border:1px solid var(--border)"><div style="height:100%;width:${t.pct}%;background:${t.color};border-radius:10px;transition:width 0.8s ease"></div></div>
+    </div>`).join('');
+}
+
+function openModal(){document.getElementById('modalOverlay').classList.add('open');}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');}
+buildCalendar(); buildRdvList(); buildUpcoming(); buildTypeStats();
+</script>
+</body>
+</html>

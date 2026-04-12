@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MedTrack PRO - Traitements</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  :root {
+    --blue-dark:#1a3a6b;--blue-main:#1e6dc5;--blue-light:#3a8fe8;--blue-pale:#e8f3fd;
+    --green:#27ae60;--green-light:#e9f7ef;--red:#e74c3c;--red-light:#fdecea;
+    --orange:#e67e22;--orange-light:#fef3e6;--teal:#16a085;--teal-light:#e8f6f3;
+    --yellow:#f39c12;--purple:#8e44ad;--purple-light:#f5eef8;
+    --sidebar-width:200px;--header-height:56px;--card-radius:10px;
+    --shadow:0 2px 10px rgba(0,0,0,0.08);--bg:#f0f4f9;--white:#ffffff;
+    --text:#2c3e50;--text-light:#7f8c9a;--border:#dde5ef;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column;height:100vh;overflow:hidden;}
+  .header{background:linear-gradient(135deg,var(--blue-dark) 0%,var(--blue-main) 100%);height:var(--header-height);display:flex;align-items:center;justify-content:space-between;padding:0 20px;color:white;position:fixed;top:0;left:0;right:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,0.2);}
+  .header-logo{display:flex;align-items:center;gap:10px;}
+  .logo-icon{width:36px;height:36px;background:white;border-radius:8px;display:flex;align-items:center;justify-content:center;}
+  .logo-icon i{color:var(--blue-main);font-size:18px;}
+  .logo-text{font-family:'Poppins',sans-serif;font-size:18px;font-weight:700;}
+  .logo-text span{color:#7ecbff;}
+  .logo-subtitle{font-size:12px;opacity:0.75;margin-left:4px;}
+  .header-actions{display:flex;align-items:center;gap:20px;}
+  .header-btn{display:flex;align-items:center;gap:6px;color:white;cursor:pointer;font-size:13px;opacity:0.9;transition:opacity 0.2s;position:relative;}
+  .header-btn:hover{opacity:1;}
+  .badge{position:absolute;top:-6px;right:-8px;background:var(--red);color:white;font-size:10px;font-weight:700;width:16px;height:16px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+  .header-btn i{font-size:18px;}
+  .layout{display:flex;margin-top:var(--header-height);height:calc(100vh - var(--header-height));}
+  .sidebar{width:var(--sidebar-width);background:linear-gradient(180deg,var(--blue-dark) 0%,#0f2a55 100%);display:flex;flex-direction:column;padding:16px 0;flex-shrink:0;overflow-y:auto;}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:10px 18px;color:rgba(255,255,255,0.7);font-size:13px;cursor:pointer;transition:all 0.2s;border-left:3px solid transparent;text-decoration:none;}
+  .nav-item:hover{color:white;background:rgba(255,255,255,0.08);}
+  .nav-item.active{color:white;background:rgba(255,255,255,0.12);border-left-color:#7ecbff;}
+  .nav-item i{width:18px;font-size:14px;}
+  .sidebar-profile{margin-top:auto;padding:16px;border-top:1px solid rgba(255,255,255,0.1);display:flex;flex-direction:column;align-items:center;gap:8px;}
+  .profile-avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#3a8fe8,#1a3a6b);display:flex;align-items:center;justify-content:center;font-size:28px;color:white;border:3px solid rgba(255,255,255,0.3);}
+  .profile-name{color:white;font-weight:700;font-size:13px;text-align:center;}
+  .profile-role{color:rgba(255,255,255,0.6);font-size:11px;text-align:center;}
+  .main{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px;}
+  .page-title{display:flex;align-items:center;justify-content:space-between;}
+  .page-title-left{display:flex;align-items:center;gap:10px;}
+  .page-title-left i{font-size:20px;color:var(--orange);}
+  .page-title-left h1{font-size:18px;font-weight:800;font-family:'Poppins',sans-serif;}
+  .page-title-left span{font-size:13px;color:var(--text-light);}
+  .btn-add{display:flex;align-items:center;gap:8px;background:var(--orange);color:white;border:none;border-radius:8px;padding:9px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;transition:all 0.2s;box-shadow:0 2px 8px rgba(230,126,34,0.3);}
+  .btn-add:hover{background:#ca6f1e;transform:translateY(-1px);}
+  .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+  .kpi-card{background:var(--white);border-radius:var(--card-radius);padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);border:1px solid var(--border);}
+  .kpi-icon{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+  .kpi-info label{font-size:11px;color:var(--text-light);font-weight:600;text-transform:uppercase;letter-spacing:0.3px;display:block;}
+  .kpi-value{font-size:22px;font-weight:800;line-height:1.1;font-family:'Poppins',sans-serif;}
+  .kpi-blue .kpi-icon{background:#dbeafe;color:var(--blue-main);} .kpi-blue .kpi-value{color:var(--blue-main);}
+  .kpi-green .kpi-icon{background:var(--green-light);color:var(--green);} .kpi-green .kpi-value{color:var(--green);}
+  .kpi-orange .kpi-icon{background:var(--orange-light);color:var(--orange);} .kpi-orange .kpi-value{color:var(--orange);}
+  .kpi-red .kpi-icon{background:var(--red-light);color:var(--red);} .kpi-red .kpi-value{color:var(--red);}
+  .filters-bar{background:var(--white);border-radius:var(--card-radius);padding:12px 16px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);border:1px solid var(--border);flex-wrap:wrap;}
+  .search-box{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:7px 12px;flex:1;min-width:180px;}
+  .search-box i{color:var(--text-light);font-size:13px;}
+  .search-box input{border:none;background:transparent;font-family:'Nunito',sans-serif;font-size:13px;outline:none;width:100%;color:var(--text);}
+  .filter-select{border:1px solid var(--border);border-radius:8px;padding:7px 12px;font-family:'Nunito',sans-serif;font-size:13px;background:var(--bg);color:var(--text);outline:none;cursor:pointer;}
+  .card{background:var(--white);border-radius:var(--card-radius);box-shadow:var(--shadow);border:1px solid var(--border);overflow:hidden;}
+  .card-header{padding:12px 16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);background:#fafcff;}
+  .card-header h3{font-size:13px;font-weight:700;}
+  .card-header-right{margin-left:auto;display:flex;align-items:center;gap:10px;}
+  .action-btn{width:28px;height:28px;border-radius:6px;border:1px solid var(--border);background:var(--bg);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;transition:all 0.15s;color:var(--text-light);}
+  .action-btn:hover{background:var(--blue-main);color:white;border-color:var(--blue-main);}
+  .content-grid{display:grid;grid-template-columns:1fr 310px;gap:14px;}
+  /* TABLE */
+  table{width:100%;border-collapse:collapse;}
+  thead tr{background:#f5f8fd;}
+  thead th{padding:10px 14px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;color:var(--text-light);border-bottom:1px solid var(--border);white-space:nowrap;}
+  tbody tr{border-bottom:1px solid var(--border);transition:background 0.15s;cursor:pointer;}
+  tbody tr:last-child{border-bottom:none;}
+  tbody tr:hover{background:var(--blue-pale);}
+  tbody td{padding:11px 14px;font-size:13px;}
+  .patient-cell{display:flex;align-items:center;gap:10px;}
+  .p-avatar{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:white;flex-shrink:0;}
+  .p-name{font-weight:700;font-size:13px;}
+  .p-id{font-size:11px;color:var(--text-light);}
+  .med-name{font-weight:700;}
+  .med-class{font-size:11px;color:var(--text-light);}
+  .status-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;}
+  .status-badge::before{content:'';width:6px;height:6px;border-radius:50%;}
+  .badge-actif{background:var(--green-light);color:var(--green);} .badge-actif::before{background:var(--green);}
+  .badge-suspendu{background:var(--red-light);color:var(--red);} .badge-suspendu::before{background:var(--red);}
+  .badge-termine{background:var(--teal-light);color:var(--teal);} .badge-termine::before{background:var(--teal);}
+  .badge-attente{background:var(--orange-light);color:var(--orange);} .badge-attente::before{background:var(--orange);}
+  .obs-bar{height:6px;background:var(--bg);border-radius:10px;overflow:hidden;width:80px;border:1px solid var(--border);}
+  .obs-fill{height:100%;border-radius:10px;}
+  .obs-high{background:var(--green);}
+  .obs-mid{background:var(--orange);}
+  .obs-low{background:var(--red);}
+  /* ALERTE CARDS */
+  .alert-card{border-radius:10px;padding:12px 14px;display:flex;align-items:flex-start;gap:10px;border:1px solid;}
+  .alert-card.warning{background:var(--orange-light);border-color:#f0c27f;}
+  .alert-card.danger{background:var(--red-light);border-color:#f1a89a;}
+  .alert-card i{font-size:16px;margin-top:1px;flex-shrink:0;}
+  .alert-card.warning i{color:var(--orange);}
+  .alert-card.danger i{color:var(--red);}
+  .alert-title{font-size:13px;font-weight:700;}
+  .alert-sub{font-size:11px;color:var(--text-light);}
+  /* MODAL */
+  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:200;display:none;align-items:center;justify-content:center;backdrop-filter:blur(2px);}
+  .modal-overlay.open{display:flex;}
+  .modal{background:var(--white);border-radius:14px;width:540px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.2);animation:slideUp 0.25s ease;}
+  @keyframes slideUp{from{transform:translateY(30px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+  .modal-header{padding:18px 20px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,#ca6f1e,var(--orange));border-radius:14px 14px 0 0;color:white;}
+  .modal-header h2{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;}
+  .modal-close{cursor:pointer;font-size:18px;opacity:0.8;}
+  .modal-close:hover{opacity:1;}
+  .modal-body{padding:20px;display:flex;flex-direction:column;gap:14px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .form-group{display:flex;flex-direction:column;gap:5px;}
+  .form-group label{font-size:12px;font-weight:700;color:var(--text-light);text-transform:uppercase;letter-spacing:0.3px;}
+  .form-group input,.form-group select,.form-group textarea{border:1px solid var(--border);border-radius:8px;padding:9px 12px;font-family:'Nunito',sans-serif;font-size:13px;color:var(--text);outline:none;background:var(--bg);transition:border-color 0.2s;}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--orange);background:white;}
+  .form-section-title{font-size:13px;font-weight:800;color:var(--orange);padding-bottom:6px;border-bottom:2px solid var(--orange-light);}
+  .modal-footer{padding:14px 20px;border-top:1px solid var(--border);display:flex;gap:10px;justify-content:flex-end;background:#fafcff;border-radius:0 0 14px 14px;}
+  .btn-cancel{padding:9px 20px;border-radius:8px;border:1px solid var(--border);background:var(--bg);font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;color:var(--text);transition:all 0.2s;}
+  .btn-cancel:hover{background:var(--red-light);color:var(--red);border-color:var(--red);}
+  .btn-save{padding:9px 20px;border-radius:8px;border:none;background:var(--orange);color:white;font-family:'Nunito',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all 0.2s;}
+  .btn-save:hover{background:#ca6f1e;}
+  ::-webkit-scrollbar{width:5px;height:5px;}
+  ::-webkit-scrollbar-track{background:transparent;}
+  ::-webkit-scrollbar-thumb{background:var(--border);border-radius:10px;}
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-logo">
+    <div class="logo-icon"><i class="fa-solid fa-plus"></i></div>
+    <div><div class="logo-text">MedTrack <span>PRO</span></div></div>
+    <div class="logo-subtitle">- Suivi des Patients en Entreprise</div>
+  </div>
+  <div class="header-actions">
+    <div class="header-btn"><i class="fa-solid fa-bell"></i><span>Alertes (3)</span><div class="badge">3</div></div>
+    <div class="header-btn"><i class="fa-solid fa-envelope"></i><span>Messages</span></div>
+    <div class="header-btn"><i class="fa-solid fa-gear"></i></div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="sidebar">
+    <nav>
+      <a class="nav-item" href="medtrack-dashboard.html"><i class="fa-solid fa-table-cells-large"></i> Tableau de Bord</a>
+      <a class="nav-item" href="medtrack-patients.html"><i class="fa-solid fa-user-injured"></i> Patients</a>
+      <a class="nav-item" href="medtrack-objectifs.html"><i class="fa-solid fa-heart-pulse"></i> Objectifs</a>
+      <a class="nav-item" href="medtrack-itineraire.html"><i class="fa-solid fa-route"></i> Itinéraire</a>
+      <a class="nav-item active" href="medtrack-traitements.html"><i class="fa-solid fa-pills"></i> Traitements</a>
+      <a class="nav-item" href="medtrack-rendezvous.html"><i class="fa-solid fa-calendar-check"></i> Rendez-Vous</a>
+      <a class="nav-item" href="medtrack-rapports.html"><i class="fa-solid fa-chart-bar"></i> Rapports</a>
+      <a class="nav-item" href="medtrack-sante-travail.html"><i class="fa-solid fa-briefcase-medical"></i> Santé au Travail</a>
+      <a class="nav-item" href="medtrack-admin.html"><i class="fa-solid fa-sliders"></i> Admin</a>
+    </nav>
+    <div class="sidebar-profile">
+      <div class="profile-avatar"><i class="fa-solid fa-user-doctor"></i></div>
+      <div class="profile-name">Dr. Martin Dupont</div>
+      <div class="profile-role">Médecin du Travail</div>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="page-title">
+      <div class="page-title-left">
+        <i class="fa-solid fa-pills"></i>
+        <div><h1>Traitements</h1><span>Prescriptions et observance thérapeutique</span></div>
+      </div>
+      <button class="btn-add" onclick="openModal()"><i class="fa-solid fa-plus"></i> Nouvelle Prescription</button>
+    </div>
+    <div class="kpi-row">
+      <div class="kpi-card kpi-blue"><div class="kpi-icon"><i class="fa-solid fa-pills"></i></div><div class="kpi-info"><label>Traitements Actifs</label><div class="kpi-value">87</div></div></div>
+      <div class="kpi-card kpi-green"><div class="kpi-icon"><i class="fa-solid fa-circle-check"></i></div><div class="kpi-info"><label>Bonne Observance</label><div class="kpi-value">64</div></div></div>
+      <div class="kpi-card kpi-orange"><div class="kpi-icon"><i class="fa-solid fa-triangle-exclamation"></i></div><div class="kpi-info"><label>Observance Partielle</label><div class="kpi-value">18</div></div></div>
+      <div class="kpi-card kpi-red"><div class="kpi-icon"><i class="fa-solid fa-ban"></i></div><div class="kpi-info"><label>Traitements Interrompus</label><div class="kpi-value">5</div></div></div>
+    </div>
+    <div class="filters-bar">
+      <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" placeholder="Rechercher un médicament ou patient..." oninput="filterTable(this.value)"></div>
+      <select class="filter-select"><option>Tous les statuts</option><option>Actif</option><option>Suspendu</option><option>Terminé</option></select>
+      <select class="filter-select"><option>Toutes les classes</option><option>Antihypertenseur</option><option>Antidiabétique</option><option>Bronchodilatateur</option><option>Insuline</option></select>
+    </div>
+    <div class="content-grid">
+      <div class="card">
+        <div class="card-header">
+          <i class="fa-solid fa-list" style="color:var(--orange)"></i>
+          <h3>Liste des Prescriptions</h3>
+          <div class="card-header-right"><span id="tCount" style="font-size:12px;color:var(--text-light)">87 prescriptions</span><div class="action-btn"><i class="fa-solid fa-download"></i></div></div>
+        </div>
+        <table><thead><tr><th>Patient</th><th>Médicament</th><th>Posologie</th><th>Classe</th><th>Début</th><th>Fin</th><th>Observance</th><th>Statut</th><th>Actions</th></tr></thead>
+        <tbody id="tBody"></tbody></table>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card">
+          <div class="card-header"><i class="fa-solid fa-chart-bar" style="color:var(--orange)"></i><h3>Observance Globale</h3></div>
+          <div style="padding:14px;"><canvas id="obsChart" height="160"></canvas></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><i class="fa-solid fa-triangle-exclamation" style="color:var(--red)"></i><h3>Alertes Traitements</h3></div>
+          <div style="padding:12px;display:flex;flex-direction:column;gap:8px;">
+            <div class="alert-card danger"><i class="fa-solid fa-ban"></i><div><div class="alert-title">M. Durand — Traitement interrompu</div><div class="alert-sub">Ramipril 5mg — Arrêté depuis 5 jours</div></div></div>
+            <div class="alert-card warning"><i class="fa-solid fa-triangle-exclamation"></i><div><div class="alert-title">P. Lefevre — Observance faible</div><div class="alert-sub">Insuline 15U — 40% seulement</div></div></div>
+            <div class="alert-card warning"><i class="fa-solid fa-clock"></i><div><div class="alert-title">S. Bernard — Renouvellement proche</div><div class="alert-sub">Salbutamol — Expire dans 3 jours</div></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><i class="fa-solid fa-capsules" style="color:var(--blue-main)"></i><h3>Classes Thérapeutiques</h3></div>
+          <div style="padding:14px;"><canvas id="classChart" height="160"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="modal-header"><h2><i class="fa-solid fa-pills"></i> Nouvelle Prescription</h2><span class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></span></div>
+    <div class="modal-body">
+      <div class="form-section-title">Patient & Médicament</div>
+      <div class="form-row">
+        <div class="form-group"><label>Patient</label><select><option>Julie Moreau (P-001)</option><option>Paul Lefevre (P-002)</option><option>Emma Dubois (P-003)</option><option>Marc Durand (P-004)</option></select></div>
+        <div class="form-group"><label>Médicament</label><input type="text" placeholder="ex: Amlodipine"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Classe thérapeutique</label><select><option>Antihypertenseur</option><option>Antidiabétique</option><option>Bronchodilatateur</option><option>Insuline</option><option>Autre</option></select></div>
+        <div class="form-group"><label>Posologie</label><input type="text" placeholder="ex: 5mg 2x/jour"></div>
+      </div>
+      <div class="form-section-title">Durée & Suivi</div>
+      <div class="form-row">
+        <div class="form-group"><label>Date de début</label><input type="date"></div>
+        <div class="form-group"><label>Date de fin</label><input type="date"></div>
+      </div>
+      <div class="form-group"><label>Instructions particulières</label><textarea rows="3" placeholder="Instructions pour le patient..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">Annuler</button>
+      <button class="btn-save"><i class="fa-solid fa-floppy-disk"></i> &nbsp;Enregistrer</button>
+    </div>
+  </div>
+</div>
+<script>
+const colors=['#1e6dc5','#e74c3c','#27ae60','#e67e22','#16a085','#8e44ad','#2980b9','#d35400'];
+const traitements=[
+  {patient:'Julie Moreau',pid:'P-001',med:'Amlodipine',dose:'5mg 1x/j',classe:'Antihypertenseur',debut:'20/01/2026',fin:'20/07/2026',obs:85,statut:'Actif'},
+  {patient:'Julie Moreau',pid:'P-001',med:'Ramipril',dose:'5mg 1x/j',classe:'Antihypertenseur',debut:'20/01/2026',fin:'20/07/2026',obs:78,statut:'Actif'},
+  {patient:'Paul Lefevre',pid:'P-002',med:'Insuline Basale',dose:'15U/j',classe:'Insuline',debut:'18/01/2026',fin:'—',obs:40,statut:'Actif'},
+  {patient:'Paul Lefevre',pid:'P-002',med:'Metformine',dose:'1000mg 2x/j',classe:'Antidiabétique',debut:'18/01/2026',fin:'18/07/2026',obs:72,statut:'Actif'},
+  {patient:'Emma Dubois',pid:'P-003',med:'Budésonide/Formotérol',dose:'160/4.5mcg 2x/j',classe:'Bronchodilatateur',debut:'12/01/2026',fin:'12/07/2026',obs:91,statut:'Actif'},
+  {patient:'Emma Dubois',pid:'P-003',med:'Salbutamol',dose:'Si crise',classe:'Bronchodilatateur',debut:'12/01/2026',fin:'12/04/2026',obs:95,statut:'Actif'},
+  {patient:'Marc Durand',pid:'P-004',med:'Ramipril',dose:'10mg 1x/j',classe:'Antihypertenseur',debut:'01/02/2026',fin:'01/08/2026',obs:0,statut:'Suspendu'},
+  {patient:'Koffi Mensah',pid:'P-010',med:'Aténolol',dose:'50mg 1x/j',classe:'Antihypertenseur',debut:'10/02/2026',fin:'10/08/2026',obs:68,statut:'Actif'},
+];
+const badgeMap={'Actif':'badge-actif','Suspendu':'badge-suspendu','Terminé':'badge-termine','En attente':'badge-attente'};
+function renderTable(data){
+  document.getElementById('tBody').innerHTML=data.map((t,i)=>{
+    const pct=t.obs;
+    const cls=pct>=70?'obs-high':pct>=40?'obs-mid':'obs-low';
+    return `<tr>
+      <td><div class="patient-cell"><div class="p-avatar" style="background:${colors[i%colors.length]}">${t.patient.split(' ').map(x=>x[0]).join('')}</div><div><div class="p-name">${t.patient}</div><div class="p-id">${t.pid}</div></div></div></td>
+      <td><div class="med-name">${t.med}</div></td>
+      <td>${t.dose}</td>
+      <td><span style="background:var(--blue-pale);color:var(--blue-main);border-radius:4px;padding:2px 8px;font-size:11px;font-weight:700">${t.classe}</span></td>
+      <td>${t.debut}</td><td>${t.fin}</td>
+      <td><div style="display:flex;align-items:center;gap:6px"><div class="obs-bar"><div class="obs-fill ${cls}" style="width:${pct}%"></div></div><span style="font-size:11px;font-weight:700">${pct}%</span></div></td>
+      <td><span class="status-badge ${badgeMap[t.statut]}">${t.statut}</span></td>
+      <td><div style="display:flex;gap:4px">
+        <div class="action-btn" title="Voir"><i class="fa-solid fa-eye"></i></div>
+        <div class="action-btn" title="Modifier"><i class="fa-solid fa-pen"></i></div>
+        <div class="action-btn" title="Supprimer" style="color:var(--red)"><i class="fa-solid fa-trash"></i></div>
+      </div></td>
+    </tr>`;
+  }).join('');
+  document.getElementById('tCount').textContent=data.length+' prescriptions';
+}
+function filterTable(v){renderTable(traitements.filter(t=>(t.patient+t.med).toLowerCase().includes(v.toLowerCase())));}
+function openModal(){document.getElementById('modalOverlay').classList.add('open');}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');}
+// Observance Chart
+new Chart(document.getElementById('obsChart'),{type:'bar',data:{labels:['< 40%','40-70%','> 70%'],datasets:[{data:[5,18,64],backgroundColor:['#e74c3c','#e67e22','#27ae60'],borderRadius:6,borderWidth:0}]},options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'#f0f4f9'}},x:{grid:{display:false}}},animation:{duration:800}}});
+// Classes Chart
+new Chart(document.getElementById('classChart'),{type:'doughnut',data:{labels:['Antihypertenseur','Antidiabétique','Bronchodilatateur','Insuline','Autre'],datasets:[{data:[32,24,18,8,5],backgroundColor:['#1e6dc5','#27ae60','#e67e22','#e74c3c','#8e44ad'],borderWidth:0,hoverOffset:4}]},options:{cutout:'65%',plugins:{legend:{position:'bottom',labels:{font:{size:10},boxWidth:10}}},animation:{duration:800}}});
+renderTable(traitements);
+</script>
+</body>
+</html>
